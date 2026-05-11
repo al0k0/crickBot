@@ -24,7 +24,10 @@ def get_live_match_url():
 
         if (
             "ipl-2026-1510719" in href
-            and "live-cricket-score" in href
+            and (
+    "live-cricket-score" in href
+    or "live-match-blog" in href
+)
         ):
 
             if href.startswith("/"):
@@ -44,9 +47,10 @@ if not match_url:
     exit()
 
 
-commentary_url = match_url.replace(
-    "/live-cricket-score",
-    "/ball-by-ball-commentary"
+commentary_url = (
+    match_url
+    .replace("/live-cricket-score", "/ball-by-ball-commentary")
+    .replace("/live-match-blog", "/ball-by-ball-commentary")
 )
 
 print("COMMENTARY:", commentary_url)
