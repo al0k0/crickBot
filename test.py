@@ -6,7 +6,12 @@ import time
 
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0"
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/122.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "en-US,en;q=0.9"
 }
 
 
@@ -17,8 +22,13 @@ def get_live_match_url():
     response = requests.get(url, headers=HEADERS)
 
     soup = BeautifulSoup(response.text, "html.parser")
+    all_links = soup.find_all("a", href=True)
 
-    for a in soup.find_all("a", href=True):
+    print("TOTAL LINKS:", len(all_links))
+
+
+    for a in all_links[:50]:
+        print(a["href"])
 
         href = a["href"]
 
